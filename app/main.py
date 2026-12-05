@@ -1,22 +1,52 @@
+import logging
+import time
+
 from fastapi import FastAPI, HTTPException, Path, Request, Response, status
 from fastapi.responses import JSONResponse
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from app import paises
 from app.config import get_settings
 from app.externo import ServicoIndisponivel
 from app.guia import montar_guia
+from app.logging_config import configurar_logs
 from app.models import Viagem, ViagemEntrada
 from app.repository import repository
+
+settings = get_settings()
+configurar_logs(settings.log_level)
+logger = logging.getLogger("goready")
 
 app = FastAPI(
     title="GoReady",
     description="Informações de viagem reunidas em um só lugar.",
-    version=get_settings().app_version,
+    version=settings.app_version,
 )
+Instrumentator().instrument(app).expose(app, include_in_schema=False)
+
+
+@app.middleware("http")
+async def registrar_requisicao(request: Request, call_next):
+    inicio = time.perf_counter()
+    try:
+        resposta = await call_next(request)
+    except Exception:
+        logger.exception("erro não tratado em %s %s", request.method, request.url.path)
+        resposta = JSONResponse(status_code=500, content={"detail": "Erro interno do servidor"})
+    duracao = (time.perf_counter() - inicio) * 1000
+    logger.info(
+        "%s %s status=%s duracao_ms=%.1f",
+        request.method,
+        request.url.path,
+        resposta.status_code,
+        duracao,
+    )
+    return resposta
 
 
 @app.exception_handler(ServicoIndisponivel)
 def servico_indisponivel(request: Request, erro: ServicoIndisponivel):
+    logger.warning("serviço externo indisponível: %s", erro)
     return JSONResponse(status_code=503, content={"detail": "Serviço externo indisponível"})
 
 
