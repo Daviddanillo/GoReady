@@ -7,6 +7,7 @@ continua funcionando.
 from datetime import date, timedelta
 
 from app import externo, paises
+from app.levar import o_que_levar
 from app.models import Viagem
 
 DIAS_DE_PREVISAO = 15
@@ -36,6 +37,7 @@ def montar_guia(viagem: Viagem, hoje: date | None = None) -> dict:
         "cotacao": None,
         "cidade": None,
         "clima": None,
+        "o_que_levar": [],
         "resumo": None,
         "o_que_fazer": [],
         "avisos": avisos,
@@ -71,6 +73,8 @@ def montar_guia(viagem: Viagem, hoje: date | None = None) -> dict:
         avisos=avisos,
         o_que="o clima",
     )
+    if guia["clima"]:
+        guia["o_que_levar"] = o_que_levar(guia["clima"]["dias"])
     guia["resumo"] = _tentar(externo.buscar_resumo, cidade["nome"], avisos=avisos, o_que="o resumo")
     guia["o_que_fazer"] = (
         _tentar(
