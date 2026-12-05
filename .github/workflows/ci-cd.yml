@@ -90,6 +90,14 @@ jobs:
           docker logs smoke
           docker rm -f smoke
 
+      - name: Escanear imagem (Trivy)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: goready:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
       - name: Login no GHCR
         if: github.event_name != 'pull_request'
         uses: docker/login-action@v4
