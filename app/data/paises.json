@@ -7,21 +7,121 @@
       "capital": "Buenos Aires",
       "idioma": "Espanhol",
       "moeda": "ARS",
-      "visto": {"exigido": false, "permanencia": "até 90 dias", "observacao": "Aceita RG"}
+      "visto": {
+        "exigido": false,
+        "permanencia": "até 90 dias",
+        "observacao": "Aceita RG"
+      }
+    },
+    "CA": {
+      "nome": "Canadá",
+      "capital": "Ottawa",
+      "idioma": "Inglês e francês",
+      "moeda": "CAD",
+      "visto": {
+        "exigido": true,
+        "permanencia": "definida na entrada",
+        "observacao": "Quem teve visto canadense nos últimos 10 anos ou tem visto americano válido pode pedir só a eTA"
+      }
+    },
+    "CL": {
+      "nome": "Chile",
+      "capital": "Santiago",
+      "idioma": "Espanhol",
+      "moeda": "CLP",
+      "visto": {
+        "exigido": false,
+        "permanencia": "até 90 dias",
+        "observacao": "Aceita RG"
+      }
+    },
+    "FR": {
+      "nome": "França",
+      "capital": "Paris",
+      "idioma": "Francês",
+      "moeda": "EUR",
+      "visto": {
+        "exigido": false,
+        "permanencia": "até 90 dias a cada 180",
+        "observacao": "Espaço Schengen"
+      }
+    },
+    "GB": {
+      "nome": "Reino Unido",
+      "capital": "Londres",
+      "idioma": "Inglês",
+      "moeda": "GBP",
+      "visto": {
+        "exigido": false,
+        "permanencia": "até 6 meses",
+        "observacao": "Exige autorização eletrônica (ETA) antes do embarque"
+      }
+    },
+    "IT": {
+      "nome": "Itália",
+      "capital": "Roma",
+      "idioma": "Italiano",
+      "moeda": "EUR",
+      "visto": {
+        "exigido": false,
+        "permanencia": "até 90 dias a cada 180",
+        "observacao": "Espaço Schengen"
+      }
     },
     "JP": {
       "nome": "Japão",
       "capital": "Tóquio",
       "idioma": "Japonês",
       "moeda": "JPY",
-      "visto": {"exigido": false, "permanencia": "até 90 dias", "observacao": ""}
+      "visto": {
+        "exigido": false,
+        "permanencia": "até 90 dias",
+        "observacao": ""
+      }
+    },
+    "MX": {
+      "nome": "México",
+      "capital": "Cidade do México",
+      "idioma": "Espanhol",
+      "moeda": "MXN",
+      "visto": {
+        "exigido": true,
+        "permanencia": "até 180 dias",
+        "observacao": "Dispensado para quem tem visto válido dos EUA, Canadá, Reino Unido, Japão ou Espaço Schengen"
+      }
+    },
+    "PT": {
+      "nome": "Portugal",
+      "capital": "Lisboa",
+      "idioma": "Português",
+      "moeda": "EUR",
+      "visto": {
+        "exigido": false,
+        "permanencia": "até 90 dias a cada 180",
+        "observacao": "Espaço Schengen"
+      }
     },
     "US": {
       "nome": "Estados Unidos",
       "capital": "Washington, D.C.",
       "idioma": "Inglês",
       "moeda": "USD",
-      "visto": {"exigido": true, "permanencia": "definida na entrada", "observacao": "Visto de turismo B1/B2"}
+      "visto": {
+        "exigido": true,
+        "permanencia": "definida na entrada",
+        "observacao": "Visto de turismo B1/B2"
+      }
+    },
+    "UY": {
+      "nome": "Uruguai",
+      "capital": "Montevidéu",
+      "idioma": "Espanhol",
+      "moeda": "UYU",
+      "visto": {
+        "exigido": false,
+        "permanencia": "até 90 dias",
+        "observacao": "Aceita RG"
+      }
     }
   }
 }
