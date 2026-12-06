@@ -33,3 +33,22 @@ def test_endpoint_pais_fora_da_tabela_retorna_404(client):
 
 def test_endpoint_pais_com_codigo_invalido_retorna_422(client):
     assert client.get("/paises/JAPAO").status_code == 422
+
+
+def test_portugal_nao_exige_visto_por_ser_espaco_schengen():
+    visto = paises.buscar_pais("PT")["visto"]
+
+    assert visto["exigido"] is False
+    assert "Schengen" in visto["observacao"]
+
+
+def test_tabela_tem_pelo_menos_10_paises():
+    assert len(paises.listar_codigos()) >= 10
+
+
+def test_todos_os_paises_tem_os_campos_obrigatorios():
+    for codigo in paises.listar_codigos():
+        pais = paises.buscar_pais(codigo)
+        for campo in ("nome", "capital", "idioma", "moeda", "visto"):
+            assert pais[campo] is not None, f"{codigo} sem {campo}"
+        assert isinstance(pais["visto"]["exigido"], bool)
