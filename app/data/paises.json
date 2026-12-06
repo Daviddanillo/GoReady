@@ -1,0 +1,27 @@
+{
+  "atualizado_em": "2026-12-05",
+  "fonte_visto": "Portal Consular do Itamaraty (passaporte brasileiro, turismo)",
+  "paises": {
+    "AR": {
+      "nome": "Argentina",
+      "capital": "Buenos Aires",
+      "idioma": "Espanhol",
+      "moeda": "ARS",
+      "visto": {"exigido": false, "permanencia": "até 90 dias", "observacao": "Aceita RG"}
+    },
+    "JP": {
+      "nome": "Japão",
+      "capital": "Tóquio",
+      "idioma": "Japonês",
+      "moeda": "JPY",
+      "visto": {"exigido": false, "permanencia": "até 90 dias", "observacao": ""}
+    },
+    "US": {
+      "nome": "Estados Unidos",
+      "capital": "Washington, D.C.",
+      "idioma": "Inglês",
+      "moeda": "USD",
+      "visto": {"exigido": true, "permanencia": "definida na entrada", "observacao": "Visto de turismo B1/B2"}
+    }
+  }
+}
