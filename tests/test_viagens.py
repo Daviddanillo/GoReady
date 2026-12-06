@@ -66,3 +66,17 @@ def test_remover_viagem_e_depois_buscar_retorna_404(client, viagem_japao):
     assert client.delete("/viagens/1").status_code == 204
     assert client.get("/viagens/1").status_code == 404
     assert client.delete("/viagens/1").status_code == 404
+
+
+def test_criar_viagem_com_mais_de_30_dias_retorna_422(client, viagem_japao):
+    viagem_japao["data_ida"] = "2030-04-01"
+    viagem_japao["data_volta"] = "2030-05-02"
+
+    assert client.post("/viagens", json=viagem_japao).status_code == 422
+
+
+def test_criar_viagem_com_exatamente_30_dias_retorna_201(client, viagem_japao):
+    viagem_japao["data_ida"] = "2030-04-01"
+    viagem_japao["data_volta"] = "2030-05-01"
+
+    assert client.post("/viagens", json=viagem_japao).status_code == 201
