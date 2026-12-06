@@ -40,8 +40,28 @@ jobs:
           name: resultado-testes
           path: test-results.xml
 
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Preparar Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ferramentas
+        run: pip install pip-audit bandit
+
+      - name: Verificar dependências vulneráveis (pip-audit)
+        run: pip-audit -r requirements.txt
+
+      - name: Análise estática do código (Bandit)
+        run: bandit -r app -ll
+
   build:
-    needs: [test]
+    needs: [test, security]
     runs-on: ubuntu-latest
     permissions:
       contents: read
