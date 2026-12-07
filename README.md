@@ -36,8 +36,8 @@ automatizados, artefato Docker, entrega, implantação, segurança e observabili
 | Integrante | GitHub | Principais contribuições |
 |---|---|---|
 | David Danillo Gomes Braga | [`Daviddanillo`](https://github.com/Daviddanillo) | API, testes, Dockerfile, pipeline de CI/CD, Trivy e documentação |
-| Adan | [`adancouto`](https://github.com/adancouto) | Docker Compose, `.env.example`, revisões |
-| Heitor | [`HeitorSantos2006`](https://github.com/HeitorSantos2006) | pip-audit e Bandit no pipeline, demonstração de falha no CI, revisões |
+| Adan Couto | [`adancouto`](https://github.com/adancouto) | Docker Compose, `.env.example`, revisões |
+| Heitor Santos | [`HeitorSantos2006`](https://github.com/HeitorSantos2006) | pip-audit e Bandit no pipeline, demonstração de falha no CI, revisões |
 
 ## Tecnologias
 
