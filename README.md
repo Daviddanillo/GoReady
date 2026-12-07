@@ -33,9 +33,11 @@ automatizados, artefato Docker, entrega, implantação, segurança e observabili
 
 ## Integrantes
 
-- [Nome do integrante 1] (`usuario-github`)
-- [Nome do integrante 2] (`usuario-github`)
-- [Nome do integrante 3] (`usuario-github`)
+| Integrante | GitHub | Principais contribuições |
+|---|---|---|
+| David Danillo Gomes Braga | [`Daviddanillo`](https://github.com/Daviddanillo) | API, testes, Dockerfile, pipeline de CI/CD, Trivy e documentação |
+| Adan | [`adancouto`](https://github.com/adancouto) | Docker Compose, `.env.example`, revisões |
+| Heitor | [`HeitorSantos2006`](https://github.com/HeitorSantos2006) | pip-audit e Bandit no pipeline, demonstração de falha no CI, revisões |
 
 ## Tecnologias
 
@@ -367,8 +369,8 @@ local, nunca para o código.
 Exemplo de log:
 
 ```
-2027-04-01 10:15:02 INFO goready GET /viagens/1/guia status=200 duracao_ms=412.7
-2027-04-01 10:15:02 INFO app.externo api externa https://api.frankfurter.dev/v1/latest status=200 duracao_ms=88
+2026-12-07 19:14:46,865 INFO goready GET /viagens status=200 duracao_ms=5.0
+2026-12-07 19:15:02,118 INFO app.externo api externa https://api.frankfurter.dev/v1/latest status=200 duracao_ms=88
 ```
 
 ### Como identificar uma falha depois da implantação
@@ -390,10 +392,15 @@ Os links completos estão em [docs/EVIDENCIAS.md](docs/EVIDENCIAS.md).
 
 | Evidência | Link |
 |---|---|
-| Execução com sucesso do pipeline | _a preencher_ |
-| Execução com falha (passo `pytest`) | _a preencher_ |
-| Pull Request da demonstração de falha | _a preencher_ |
-| Pacote no GHCR com as tags | _a preencher_ |
-| Lista de Pull Requests com revisões | _a preencher_ |
+| Execução com sucesso do pipeline | [run #27](https://github.com/Daviddanillo/GoReady/actions/runs/47898225749) |
+| Execução com falha (passo `pytest`) | [run #15](https://github.com/Daviddanillo/GoReady/actions/runs/47693285248/job/146220434712) |
+| Execução com sucesso após a correção | [run #17](https://github.com/Daviddanillo/GoReady/actions/runs/47693869222) |
+| Pull Request da demonstração de falha | [#12](https://github.com/Daviddanillo/GoReady/pull/12) |
+| Pacote no GHCR com as tags | [ghcr.io/daviddanillo/goready](https://github.com/Daviddanillo/GoReady/pkgs/container/goready) |
+| Lista de Pull Requests com revisões | [15 PRs revisados](https://github.com/Daviddanillo/GoReady/pulls?q=is%3Apr+is%3Aclosed) |
+| Implantação da v1.0.0 | [print](docs/evidencias/01_deploy_v1.0.0.png) |
+| Atualização para a v1.1.0 | [print](docs/evidencias/02_deploy_v1.1.0.png) |
+| Rollback para a v1.0.0 | [print](docs/evidencias/03_rollback_v1.0.0.png) |
+| Logs, healthcheck e métricas | [print](docs/evidencias/04_observabilidade.png) |
 
 Decisões de projeto registradas em [docs/DECISOES.md](docs/DECISOES.md).
